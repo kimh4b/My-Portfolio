@@ -1,0 +1,56 @@
+<section
+  aria-label="Technologies marquee"
+  class="relative overflow-hidden border-y border-white/5 bg-gradient-to-b from-[#0B0914] via-[#131022]/85 to-[#0B0914] py-8 sm:py-10"
+>
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-purple-500/20 to-transparent"
+  ></div>
+
+  <div
+    class="group relative mx-auto max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+  >
+    <div
+      class="marquee-track flex w-max items-center group-hover:[animation-play-state:paused]"
+    >
+      <!-- First set -->
+      <div class="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14">
+        @for (skill of skills; track skill.id) {
+          <div
+            class="inline-flex items-center gap-3.5 text-base font-medium text-neutral-300 transition-all duration-200 hover:scale-105 hover:text-white hover:drop-shadow-[0_0_12px_rgba(139,92,246,0.45)] sm:text-xl"
+          >
+            <img
+              [src]="skill.logoUrl"
+              [alt]="skill.name + ' logo'"
+              width="34"
+              height="34"
+              loading="lazy"
+              class="h-6 w-6 shrink-0 object-contain sm:h-9 sm:w-9"
+              [class.invert]="skill.invertOnDark"
+            />
+            <span class="whitespace-nowrap tracking-tight">{{ skill.name }}</span>
+          </div>
+        }
+      </div>
+
+      <!-- Duplicate set for seamless -50% loop -->
+      <div class="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14" aria-hidden="true">
+        @for (skill of skills; track skill.id) {
+          <div
+            class="inline-flex items-center gap-3.5 text-base font-medium text-neutral-300 transition-all duration-200 hover:scale-105 hover:text-white hover:drop-shadow-[0_0_12px_rgba(139,92,246,0.45)] sm:text-xl"
+          >
+            <img
+              [src]="skill.logoUrl"
+              alt=""
+              width="36"
+              height="36"
+              loading="lazy"
+              class="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
+              [class.invert]="skill.invertOnDark"
+            />
+            <span class="whitespace-nowrap tracking-tight">{{ skill.name }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

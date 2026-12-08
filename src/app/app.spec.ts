@@ -1,24 +1,50 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
+import { routes } from './app.routes';
+import { PROJECTS_DATA } from './data/projects';
+import { SKILLS_DATA } from './data/skills';
 
-describe('App', () => {
+describe('Meach Kimhab Portfolio App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [provideRouter(routes)],
+    }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
+  it('should create the app shell with navbar and footer', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, my-portfolio');
+
+    expect(fixture.componentInstance).toBeTruthy();
+    expect(compiled.querySelector('header nav')).toBeTruthy();
+    expect(compiled.querySelector('footer')).toBeTruthy();
+    expect(compiled.textContent).toContain('MK.');
+  });
+
+  it('should include all 10 required technologies without proficiency percentages', () => {
+    const names = SKILLS_DATA.map((skill) => skill.name);
+    expect(names).toEqual([
+      'Angular',
+      'TypeScript',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'Tailwind CSS',
+      'NestJS',
+      'Node.js',
+      'Git',
+      'GitHub',
+    ]);
+  });
+
+  it('should include all 3 featured portfolio projects with unique slugs', () => {
+    const slugs = PROJECTS_DATA.map((project) => project.slug);
+    expect(slugs).toContain('weorder');
+    expect(slugs).toContain('mini-pos-system');
+    expect(slugs).toContain('angular-projects');
+    expect(new Set(slugs).size).toBe(PROJECTS_DATA.length);
   });
 });

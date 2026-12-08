@@ -1,0 +1,109 @@
+<footer class="border-t border-white/10 bg-[#09090F]">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
+      <!-- Brand -->
+      <div class="space-y-3">
+        <a routerLink="/" class="inline-block font-display text-2xl font-extrabold text-white">
+          MK<span class="text-accent">.</span>
+        </a>
+        <p class="max-w-sm text-sm leading-relaxed text-text-secondary">
+          {{ profile.fullName }} — {{ profile.role }} &amp; {{ profile.degree }} at
+          {{ profile.university }}.
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <nav aria-label="Footer Navigation" class="flex flex-wrap gap-x-6 gap-y-2">
+        <a
+          routerLink="/"
+          class="text-sm text-text-secondary transition-colors hover:text-white"
+        >
+          Home
+        </a>
+        <a
+          routerLink="/"
+          fragment="about"
+          class="text-sm text-text-secondary transition-colors hover:text-white"
+        >
+          About
+        </a>
+        <a
+          routerLink="/"
+          fragment="skill"
+          class="text-sm text-text-secondary transition-colors hover:text-white"
+        >
+          Skill
+        </a>
+        <a
+          routerLink="/projects"
+          class="text-sm text-text-secondary transition-colors hover:text-white"
+        >
+          Projects
+        </a>
+         <a
+          routerLink="/"
+          fragment="education"
+          class="text-sm text-text-secondary transition-colors hover:text-white"
+        >
+          Education
+        </a>
+        <a
+          routerLink="/"
+          fragment="contact"
+          class="text-sm text-text-secondary transition-colors hover:text-white"
+        >
+          Contact
+        </a>
+      </nav>
+
+      <!-- Socials & Back to top -->
+      <div class="flex items-center gap-3">
+        <a
+          [href]="profile.githubPlaceholderUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile placeholder"
+          title="GitHub (Placeholder URL)"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-text-secondary transition-all hover:border-accent-light/40 hover:bg-accent/15 hover:text-white"
+        >
+          <app-brand-icon brand="github" [size]="18" />
+        </a>
+        <a
+          [href]="profile.linkedinPlaceholderUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile placeholder"
+          title="LinkedIn (Placeholder URL)"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-text-secondary transition-all hover:border-accent-light/40 hover:bg-accent/15 hover:text-white"
+        >
+          <app-brand-icon brand="linkedin" [size]="18" />
+        </a>
+        <a
+          [href]="'mailto:' + profile.emailPlaceholder"
+          aria-label="Email address placeholder"
+          title="Email (Placeholder)"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-text-secondary transition-all hover:border-accent-light/40 hover:bg-accent/15 hover:text-white"
+        >
+          <svg lucideMail [size]="18"></svg>
+        </a>
+
+        <button
+          type="button"
+          (click)="scrollToTop()"
+          aria-label="Back to top"
+          class="ml-2 inline-flex items-center gap-1.5 rounded-xl border border-accent/30 bg-accent/10 px-3.5 py-2 text-xs font-medium text-accent-light transition-all hover:border-accent-light hover:bg-accent/20 hover:text-white"
+        >
+          <span>Top</span>
+          <svg lucideArrowUp [size]="14"></svg>
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>&copy; {{ currentYear }} {{ profile.fullName }}. All rights reserved.</p>
+      <p>Built with Angular, TypeScript, Tailwind CSS &amp; GSAP.</p>
+    </div>
+  </div>
+</footer>

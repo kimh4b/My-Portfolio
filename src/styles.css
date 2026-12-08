@@ -1,3 +1,114 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --color-bg-primary: #09090F;
+  --color-bg-secondary: #171321;
+  --color-surface: #12101B;
+  --color-surface-elevated: #1D182B;
+  --color-accent: #8B5CF6;
+  --color-accent-light: #A78BFA;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #71717A;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #09090F;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #09090F;
+    color: #F8FAFC;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #A78BFA;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle glass surface */
+.glass-surface {
+  background: linear-gradient(145deg, rgba(23, 19, 33, 0.78), rgba(14, 12, 22, 0.68));
+  border: 1px solid rgba(167, 139, 250, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.glass-surface-hover {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.glass-surface-hover:hover {
+  border-color: rgba(167, 139, 250, 0.36);
+  box-shadow: 0 18px 40px -18px rgba(139, 92, 246, 0.25);
+}
+
+/* Ambient grid background */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle animated aura */
+@keyframes floatAura {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+}
+
+.animate-aura-slow {
+  animation: floatAura 14s ease-in-out infinite;
+}
+
+/* Route fade-in transition */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-aura-slow,
+  .page-enter {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

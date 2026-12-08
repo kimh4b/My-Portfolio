@@ -1,0 +1,91 @@
+<section id="about" class="scroll-mt-20 border-b border-white/10 bg-bg-secondary/35 py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-start gap-12 lg:grid-cols-12">
+      <!-- Left narrative -->
+      <div data-reveal class="lg:col-span-7">
+        <app-section-heading eyebrow="About" title="A Little About Me." />
+
+        <div class="mt-6 space-y-4 text-base leading-relaxed text-text-secondary sm:text-lg">
+          <p>
+            I'm an Information Technology Engineering student at the Royal University of Phnom
+            Penh (RUPP), passionate about web development and building practical solutions to
+            real-world problems.
+          </p>
+          <p>
+            I enjoy learning new technologies, improving my programming skills, and turning
+            ideas into functional applications.
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <a
+            routerLink="/"
+            fragment="education"
+            class="group inline-flex items-center gap-2 rounded-xl border border-accent/35 bg-accent/15 px-5 py-3 text-sm font-semibold text-accent-light transition-all duration-200 hover:border-accent-light hover:bg-accent hover:text-white"
+          >
+            <span>View My Education</span>
+            <svg
+              lucideArrowRight
+              [size]="16"
+              class="transition-transform duration-200 group-hover:translate-x-0.5"
+            ></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right factual highlights -->
+      <div data-reveal-group class="grid gap-4 lg:col-span-5">
+        <div data-reveal-item class="glass-surface rounded-2xl p-5">
+          <div class="flex items-start gap-4">
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/15 text-accent-light"
+            >
+              <svg lucideGraduationCap [size]="20"></svg>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-white">Academic Foundation</h3>
+              <p class="mt-1 text-sm leading-relaxed text-text-secondary">
+                Information Technology Engineering student at the Royal University of Phnom Penh
+                (RUPP).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div data-reveal-item class="glass-surface rounded-2xl p-5">
+          <div class="flex items-start gap-4">
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/15 text-accent-light"
+            >
+              <svg lucideCode [size]="20"></svg>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-white">Clean Frontend Architecture</h3>
+              <p class="mt-1 text-sm leading-relaxed text-text-secondary">
+                Focused on Angular, TypeScript, reusable components, and responsive Tailwind CSS
+                interfaces.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div data-reveal-item class="glass-surface rounded-2xl p-5">
+          <div class="flex items-start gap-4">
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/15 text-accent-light"
+            >
+              <svg lucideLayers [size]="20"></svg>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-white">Practical Problem Solving</h3>
+              <p class="mt-1 text-sm leading-relaxed text-text-secondary">
+                Turning ideas into working software, from OOP business logic to full-stack web
+                workflows.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

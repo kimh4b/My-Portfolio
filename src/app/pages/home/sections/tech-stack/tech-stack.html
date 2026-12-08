@@ -1,0 +1,33 @@
+<section id="skill" class="scroll-mt-20 border-b border-white/10 py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div data-reveal>
+      <app-section-heading
+        eyebrow="Tech Stack"
+        title="Technologies I Work With."
+        subtitle="Core languages, frameworks, and tools I use to build modern web applications and practice clean engineering."
+      />
+    </div>
+
+    <div
+      data-reveal-group
+      class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5"
+    >
+      @for (skill of skills; track skill.id) {
+        <div
+          data-reveal-item
+          class="glass-surface glass-surface-hover group flex flex-col items-start justify-between rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1"
+        >
+          <div
+            class="mb-4 flex h-12 w-12 items-center justify-center"
+          >
+            <img [src]="skill.logoUrl" alt="">
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-white sm:text-base">{{ skill.name }}</h3>
+            <p class="mt-1 font-mono text-[11px] text-text-muted">{{ skill.category }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
