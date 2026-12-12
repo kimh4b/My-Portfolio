@@ -3,7 +3,7 @@ import { ProfileInfo } from '../core/models/profile.model';
 export const PROFILE_INFO: ProfileInfo = {
   fullName: 'Meach Kimhab',
   monogram: 'MK.',
-  role: 'Web Developer',
+  role: 'Junior Web Developer',
   availabilityText: 'Available for Opportunities',
   university: 'Royal University of Phnom Penh (RUPP)',
   degree: 'Information Technology Engineering Student',
