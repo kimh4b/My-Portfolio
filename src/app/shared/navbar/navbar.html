@@ -1,5 +1,5 @@
 <header
-  class="border-b border-white/10 bg-[#09090F]/80 backdrop-blur-md transition-colors"
+  class="border-b border-white/10 bg-black/80 backdrop-blur-md transition-colors"
 >
   <nav
     class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
@@ -39,7 +39,7 @@
       <a
         routerLink="/"
         fragment="contact"
-        class="inline-flex items-center rounded-xl border border-accent/40 bg-accent/15 px-4 py-2 text-sm font-medium text-accent-light transition-all duration-200 hover:border-accent-light hover:bg-accent hover:text-white"
+        class="inline-flex items-center rounded-xl border border-[#27272A] bg-[#111111] px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:border-[#A1A1AA] hover:bg-[#1A1A1A]"
       >
         Let's Talk
       </a>
@@ -66,7 +66,7 @@
   @if (mobileMenuOpen()) {
     <div
       id="mobile-navigation-menu"
-      class="mobile-menu-enter border-t border-white/10 bg-[#0D0B14]/95 px-4 pb-6 pt-4 backdrop-blur-xl md:hidden"
+      class="mobile-menu-enter border-t border-white/10 bg-[#0A0A0A]/95 px-4 pb-6 pt-4 backdrop-blur-xl md:hidden"
     >
       <ul class="space-y-1">
         @for (item of navItems; track item.label) {

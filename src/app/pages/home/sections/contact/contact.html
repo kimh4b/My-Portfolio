@@ -24,7 +24,7 @@
           </p>
 
           <div class="mt-6 space-y-4">
-            <div class="rounded-xl border border-white/10 bg-[#09090F]/70 p-4">
+            <div class="rounded-xl border border-[#262626] bg-[#0A0A0A]/70 p-4">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 text-sm font-semibold text-white">
                   <svg lucideMail [size]="16" class="text-accent-light"></svg>
@@ -36,8 +36,8 @@
                   class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-text-secondary transition-colors hover:border-accent-light/40 hover:text-white"
                 >
                   @if (copiedKey() === 'email') {
-                    <svg lucideCheck [size]="13" class="text-emerald-400"></svg>
-                    <span class="text-emerald-300">Copied</span>
+                    <svg lucideCheck [size]="13" class="text-white"></svg>
+                    <span class="text-white">Copied</span>
                   } @else {
                     <svg lucideCopy [size]="13"></svg>
                     <span>Copy</span>
@@ -53,7 +53,7 @@
               [href]="profile.githubPlaceholderUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="block rounded-xl border border-white/10 bg-[#09090F]/70 p-4 transition-colors hover:border-accent-light/40"
+              class="block rounded-xl border border-[#262626] bg-[#0A0A0A]/70 p-4 transition-colors hover:border-[#A1A1AA]/40"
             >
               <div class="flex items-center gap-2.5 text-sm font-semibold text-white">
                 <app-brand-icon brand="github" [size]="16" class="text-accent-light" />
@@ -68,7 +68,7 @@
               [href]="profile.linkedinPlaceholderUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="block rounded-xl border border-white/10 bg-[#09090F]/70 p-4 transition-colors hover:border-accent-light/40"
+              class="block rounded-xl border border-[#262626] bg-[#0A0A0A]/70 p-4 transition-colors hover:border-[#A1A1AA]/40"
             >
               <div class="flex items-center gap-2.5 text-sm font-semibold text-white">
                 <app-brand-icon brand="linkedin" [size]="16" class="text-accent-light" />
@@ -79,7 +79,7 @@
               </p>
             </a>
 
-            <div class="rounded-xl border border-white/10 bg-[#09090F]/70 p-4">
+            <div class="rounded-xl border border-[#262626] bg-[#0A0A0A]/70 p-4">
               <div class="flex items-center gap-2.5 text-sm font-semibold text-white">
                 <svg lucideMapPin [size]="16" class="text-accent-light"></svg>
                 <span>Location</span>
@@ -108,17 +108,17 @@
           </div>
 
           @if (submittedDraft(); as draft) {
-            <div role="status" class="mt-6 rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-5">
+            <div role="status" class="mt-6 rounded-xl border border-[#27272A] bg-[#111111] p-5">
               <div class="flex items-start justify-between gap-4">
                 <div>
-                  <h4 class="text-base font-semibold text-emerald-300">
+                  <h4 class="text-base font-semibold text-white">
                     Message Validated (Not Sent — No Backend Configured)
                   </h4>
                   <p class="mt-1 text-xs leading-relaxed text-text-secondary">
                     Connect an email endpoint to enable live delivery, or copy your formatted message.
                   </p>
                 </div>
-                <button type="button" (click)="copyDraft(draft)" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-400/15 px-3 py-1.5 text-xs font-medium text-emerald-200">
+                <button type="button" (click)="copyDraft(draft)" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#27272A] bg-[#111111] px-3 py-1.5 text-xs font-medium text-white">
                   @if (copiedKey() === 'draft') {
                     <svg lucideCheck [size]="14"></svg><span>Copied</span>
                   } @else {
@@ -133,18 +133,18 @@
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
                 <label for="contact-name" class="mb-2 block text-sm font-medium text-white">Full Name</label>
-                <input id="contact-name" type="text" formControlName="name" placeholder="Your name" [attr.aria-invalid]="hasError('name')" class="w-full rounded-xl border bg-[#09090F]/80 px-4 py-3 text-sm text-white placeholder:text-text-muted transition-colors focus:outline-none" [class]="hasError('name') ? 'border-rose-400/70 focus:border-rose-400' : 'border-white/15 focus:border-accent-light'" />
+                <input id="contact-name" type="text" formControlName="name" placeholder="Your name" [attr.aria-invalid]="hasError('name')"                 class="w-full rounded-xl border bg-[#0A0A0A]/80 px-4 py-3 text-sm text-white placeholder:text-text-muted transition-colors focus:outline-none" [class]="hasError('name') ? 'border-[#A1A1AA] focus:border-white' : 'border-white/15 focus:border-accent-light'" />
                 @if (hasError('name')) {
-                  <p class="mt-1.5 flex items-center gap-1.5 text-xs text-rose-300">
+                  <p class="mt-1.5 flex items-center gap-1.5 text-xs text-[#E4E4E7]">
                     <svg lucideCircleAlert [size]="13"></svg><span>{{ getErrorMessage('name') }}</span>
                   </p>
                 }
               </div>
               <div>
                 <label for="contact-email" class="mb-2 block text-sm font-medium text-white">Email Address</label>
-                <input id="contact-email" type="email" formControlName="email" placeholder="you@example.com" [attr.aria-invalid]="hasError('email')" class="w-full rounded-xl border bg-[#09090F]/80 px-4 py-3 text-sm text-white placeholder:text-text-muted transition-colors focus:outline-none" [class]="hasError('email') ? 'border-rose-400/70 focus:border-rose-400' : 'border-white/15 focus:border-accent-light'" />
+                <input id="contact-email" type="email" formControlName="email" placeholder="you@example.com" [attr.aria-invalid]="hasError('email')"                 class="w-full rounded-xl border bg-[#0A0A0A]/80 px-4 py-3 text-sm text-white placeholder:text-text-muted transition-colors focus:outline-none" [class]="hasError('email') ? 'border-[#A1A1AA] focus:border-white' : 'border-white/15 focus:border-accent-light'" />
                 @if (hasError('email')) {
-                  <p class="mt-1.5 flex items-center gap-1.5 text-xs text-rose-300">
+                  <p class="mt-1.5 flex items-center gap-1.5 text-xs text-[#E4E4E7]">
                     <svg lucideCircleAlert [size]="13"></svg><span>{{ getErrorMessage('email') }}</span>
                   </p>
                 }
@@ -153,9 +153,9 @@
 
             <div>
               <label for="contact-subject" class="mb-2 block text-sm font-medium text-white">Subject</label>
-              <input id="contact-subject" type="text" formControlName="subject" placeholder="Internship opportunity, collaboration, or question" [attr.aria-invalid]="hasError('subject')" class="w-full rounded-xl border bg-[#09090F]/80 px-4 py-3 text-sm text-white placeholder:text-text-muted transition-colors focus:outline-none" [class]="hasError('subject') ? 'border-rose-400/70 focus:border-rose-400' : 'border-white/15 focus:border-accent-light'" />
+              <input id="contact-subject" type="text" formControlName="subject" placeholder="Internship opportunity, collaboration, or question" [attr.aria-invalid]="hasError('subject')" class="w-full rounded-xl border bg-[#0A0A0A]/80 px-4 py-3 text-sm text-white placeholder:text-text-muted transition-colors focus:outline-none" [class]="hasError('subject') ? 'border-[#A1A1AA] focus:border-white' : 'border-white/15 focus:border-accent-light'" />
               @if (hasError('subject')) {
-                <p class="mt-1.5 flex items-center gap-1.5 text-xs text-rose-300">
+                <p class="mt-1.5 flex items-center gap-1.5 text-xs text-[#E4E4E7]">
                   <svg lucideCircleAlert [size]="13"></svg><span>{{ getErrorMessage('subject') }}</span>
                 </p>
               }
@@ -163,20 +163,20 @@
 
             <div>
               <label for="contact-message" class="mb-2 block text-sm font-medium text-white">Message</label>
-              <textarea id="contact-message" rows="5" formControlName="message" placeholder="Tell me about the opportunity or what you'd like to discuss..." [attr.aria-invalid]="hasError('message')" class="w-full resize-y rounded-xl border bg-[#09090F]/80 px-4 py-3 text-sm text-white placeholder:text-text-muted transition-colors focus:outline-none" [class]="hasError('message') ? 'border-rose-400/70 focus:border-rose-400' : 'border-white/15 focus:border-accent-light'"></textarea>
+              <textarea id="contact-message" rows="5" formControlName="message" placeholder="Tell me about the opportunity or what you'd like to discuss..." [attr.aria-invalid]="hasError('message')" class="w-full resize-y rounded-xl border bg-[#0A0A0A]/80 px-4 py-3 text-sm text-white placeholder:text-text-muted transition-colors focus:outline-none" [class]="hasError('message') ? 'border-[#A1A1AA] focus:border-white' : 'border-white/15 focus:border-accent-light'"></textarea>
               @if (hasError('message')) {
-                <p class="mt-1.5 flex items-center gap-1.5 text-xs text-rose-300">
+                <p class="mt-1.5 flex items-center gap-1.5 text-xs text-[#E4E4E7]">
                   <svg lucideCircleAlert [size]="13"></svg><span>{{ getErrorMessage('message') }}</span>
                 </p>
               }
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <button type="submit" class="inline-flex items-center gap-2.5 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(139,92,246,0.7)] transition-all hover:bg-accent/90">
+              <button type="submit" class="inline-flex items-center gap-2.5 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-black shadow-[0_10px_28px_-10px_rgba(255,255,255,0.25)] transition-all hover:bg-[#E4E4E7]">
                 <svg lucideSend [size]="16"></svg><span>Validate &amp; Preview Message</span>
               </button>
               @if (submittedAttempt() && contactForm.invalid) {
-                <span class="text-xs text-rose-300">Please fix the highlighted fields above.</span>
+                <span class="text-xs text-[#E4E4E7]">Please fix the highlighted fields above.</span>
               }
             </div>
           </form>

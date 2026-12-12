@@ -7,7 +7,7 @@
   />
 } @else {
   <div
-    class="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#171321] via-[#110D1B] to-[#09090F] p-5 transition-transform duration-500 ease-out group-hover:scale-105"
+    class="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#1A1A1A] via-[#111111] to-[#000000] p-5 transition-transform duration-500 ease-out group-hover:scale-105"
   >
     <div
       class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-accent/20 blur-2xl"
@@ -39,7 +39,7 @@
           </div>
           <div class="rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
             <div class="h-1.5 w-8 rounded bg-white/30"></div>
-            <div class="mt-2.5 h-3.5 w-10 rounded bg-emerald-400/40"></div>
+            <div class="mt-2.5 h-3.5 w-10 rounded bg-white/40"></div>
           </div>
           <div class="col-span-3 space-y-2 rounded-lg border border-white/10 bg-white/[0.03] p-3">
             <div class="flex items-center justify-between">
@@ -55,11 +55,11 @@
       }
       @case ('console') {
         <div
-          class="relative z-10 my-auto space-y-2 rounded-lg border border-accent/25 bg-[#09090F]/90 p-3.5 font-mono text-[11px] text-text-secondary"
+          class="relative z-10 my-auto space-y-2 rounded-lg border border-[#262626] bg-black/90 p-3.5 font-mono text-[11px] text-text-secondary"
         >
           <div class="text-accent-light">$ ts-node mini-pos.ts</div>
           <div class="text-white/75">&gt; Select item #02 • Qty: 2</div>
-          <div class="text-emerald-300/80">&gt; Subtotal calculated • Receipt ready</div>
+          <div class="text-white/80">&gt; Subtotal calculated • Receipt ready</div>
           <div class="flex items-center gap-1.5 pt-1">
             <span class="h-2 w-16 rounded bg-accent/40"></span>
             <span class="h-3 w-1.5 animate-pulse bg-accent-light"></span>

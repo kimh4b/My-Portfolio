@@ -14,7 +14,7 @@
       [label]="project().category"
     />
     <span
-      class="absolute left-3.5 top-3.5 z-20 rounded-full border border-white/15 bg-[#09090F]/80 px-2.5 py-1 font-mono text-[11px] font-medium text-accent-light backdrop-blur-sm"
+      class="absolute left-3.5 top-3.5 z-20 rounded-full border border-[#27272A] bg-black/80 px-2.5 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-sm"
     >
       {{ project().status }}
     </span>
@@ -40,7 +40,7 @@
     <div class="mb-6 mt-auto flex flex-wrap gap-2">
       @for (tech of project().technologies; track tech) {
         <span
-          class="rounded-md border border-accent/20 bg-accent/10 px-2.5 py-1 font-mono text-xs text-accent-light"
+          class="rounded-md border border-[#27272A] bg-[#111111] px-2.5 py-1 font-mono text-xs text-white"
         >
           {{ tech }}
         </span>
@@ -51,7 +51,7 @@
     <div class="flex items-center gap-3 border-t border-white/10 pt-4">
       <a
         [routerLink]="['/projects', project().slug]"
-        class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-accent/90 hover:shadow-[0_0_24px_-4px_rgba(139,92,246,0.55)]"
+        class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black transition-all duration-200 hover:bg-[#E4E4E7]"
       >
         <span>View Details</span>
         <svg

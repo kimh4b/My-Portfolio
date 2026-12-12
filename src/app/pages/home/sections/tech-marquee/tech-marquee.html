@@ -1,9 +1,9 @@
 <section
   aria-label="Technologies marquee"
-  class="relative overflow-hidden border-y border-white/5 bg-gradient-to-b from-[#0B0914] via-[#131022]/85 to-[#0B0914] py-8 sm:py-10"
+  class="relative overflow-hidden border-y border-white/5 bg-gradient-to-b from-[#0A0A0A] via-[#111111]/85 to-[#0A0A0A] py-8 sm:py-10"
 >
   <div
-    class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-purple-500/20 to-transparent"
+    class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
   ></div>
 
   <div
@@ -16,7 +16,7 @@
       <div class="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14">
         @for (skill of skills; track skill.id) {
           <div
-            class="inline-flex items-center gap-3.5 text-base font-medium text-neutral-300 transition-all duration-200 hover:scale-105 hover:text-white hover:drop-shadow-[0_0_12px_rgba(139,92,246,0.45)] sm:text-xl"
+            class="inline-flex items-center gap-3.5 text-base font-medium text-neutral-300 transition-all duration-200 hover:scale-105 hover:text-white hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.25)] sm:text-xl"
           >
             <img
               [src]="skill.logoUrl"
@@ -36,7 +36,7 @@
       <div class="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14" aria-hidden="true">
         @for (skill of skills; track skill.id) {
           <div
-            class="inline-flex items-center gap-3.5 text-base font-medium text-neutral-300 transition-all duration-200 hover:scale-105 hover:text-white hover:drop-shadow-[0_0_12px_rgba(139,92,246,0.45)] sm:text-xl"
+            class="inline-flex items-center gap-3.5 text-base font-medium text-neutral-300 transition-all duration-200 hover:scale-105 hover:text-white hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.25)] sm:text-xl"
           >
             <img
               [src]="skill.logoUrl"
