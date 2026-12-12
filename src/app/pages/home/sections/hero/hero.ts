@@ -41,8 +41,8 @@ export class Hero implements AfterViewInit, OnDestroy {
   private cursor: { x: number; y: number } | null = null;
 
   private readonly gap = 4;
-  private readonly repulsionRadius = 45;
-  private readonly springEase = 0.06;
+  private readonly repulsionRadius = 35;
+  private readonly springEase = 0.08;
   private readonly springFriction = 0.88;
 
   ngAfterViewInit(): void {
