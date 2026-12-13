@@ -40,7 +40,7 @@ export class HomePage {
 
   constructor() {
     this.seoService.updatePageMeta(
-      'Meach Kimhab — Web Developer Portfolio',
+      'Meach Kimhab — Portfolio',
       'Personal portfolio of Meach Kimhab, Web Developer and Information Technology Engineering student at RUPP.',
     );
 

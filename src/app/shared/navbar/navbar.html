@@ -5,15 +5,17 @@
     class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
     aria-label="Primary Navigation"
   >
-    <!-- Brand Monogram -->
+    <!-- Brand Logo -->
     <a
       routerLink="/"
       (click)="closeMobileMenu()"
-      class="group inline-flex items-center gap-2 rounded-lg px-1 py-1 text-xl font-extrabold tracking-tight text-white"
+      class="group inline-flex items-center rounded-lg px-1 py-1"
     >
-      <span class="font-display text-2xl">
-        MK<span class="text-accent transition-colors duration-200 group-hover:text-accent-light">.</span>
-      </span>
+      <img
+        src="/images/portfolio-logo.png"
+        alt="Meach Kimhab"
+        class="h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+      />
     </a>
 
     <!-- Desktop Links -->
