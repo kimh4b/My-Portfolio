@@ -40,11 +40,34 @@ export const SKILLS_DATA: SkillItem[] = [
       'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg',
   },
   {
+    id: 'bootstrap',
+    name: 'Bootstrap',
+    category: 'Frontend',
+    description: 'Responsive UI components and layout utilities for web applications.',
+    logoUrl:
+      'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg',
+  },
+  {
     id: 'angular',
     name: 'Angular',
     category: 'Frontend',
     description: 'Standalone components, signals, routing, and reactive forms.',
     logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg',
+  },
+  {
+    id: 'react',
+    name: 'React',
+    category: 'Frontend',
+    description: 'Component-based user interfaces and reusable frontend patterns.',
+    logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
+  },
+  {
+    id: 'nextjs',
+    name: 'Next.js',
+    category: 'Frontend',
+    description: 'React framework for full-stack web applications and server rendering.',
+    logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg',
+    invertOnDark: true,
   },
   {
     id: 'nestjs',
@@ -59,6 +82,22 @@ export const SKILLS_DATA: SkillItem[] = [
     category: 'Backend',
     description: 'JavaScript runtime environment for backend services and tooling.',
     logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg',
+  },
+  {
+    id: 'supabase',
+    name: 'Supabase',
+    category: 'Backend',
+    description: 'Backend platform with a hosted Postgres database and APIs.',
+    logoUrl:
+      'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg',
+  },
+  {
+    id: 'vercel',
+    name: 'Vercel',
+    category: 'Tools & Workflow',
+    description: 'Deployment platform for frontend applications and web projects.',
+    logoUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg',
+    invertOnDark: true,
   },
   {
     id: 'git',

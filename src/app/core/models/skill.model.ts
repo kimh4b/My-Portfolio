@@ -5,8 +5,13 @@ export type TechId =
   | 'html5'
   | 'css3'
   | 'tailwind'
+  | 'bootstrap'
   | 'nestjs'
   | 'nodejs'
+  | 'supabase'
+  | 'react'
+  | 'nextjs'
+  | 'vercel'
   | 'git'
   | 'github';
 

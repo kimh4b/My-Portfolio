@@ -25,9 +25,9 @@ describe('Meach Kimhab Portfolio App', () => {
     expect(compiled.querySelector('footer img[src="/images/portfolio-logo.png"]')).toBeTruthy();
   });
 
-  it('should include all 10 required technologies without proficiency percentages', () => {
+  it('should include all 15 required technologies without proficiency percentages', () => {
     const names = SKILLS_DATA.map((skill) => skill.name);
-    expect(names).toHaveLength(10);
+    expect(names).toHaveLength(15);
     expect(names).toEqual(
       expect.arrayContaining([
         'Angular',
@@ -38,6 +38,11 @@ describe('Meach Kimhab Portfolio App', () => {
         'Tailwind CSS',
         'NestJS',
         'Node.js',
+        'Bootstrap',
+        'Supabase',
+        'React',
+        'Next.js',
+        'Vercel',
         'Git',
         'GitHub',
       ]),
