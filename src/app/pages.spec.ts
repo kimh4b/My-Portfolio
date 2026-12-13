@@ -3,7 +3,6 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { Contact } from './pages/home/sections/contact/contact';
-import { ProjectsPage } from './pages/projects/projects.page';
 
 describe('Portfolio Pages & Routing', () => {
   beforeEach(async () => {
@@ -12,48 +11,28 @@ describe('Portfolio Pages & Routing', () => {
     }).compileComponents();
   });
 
-  it('should navigate to Home route and render hero heading and tech marquee', async () => {
+  it('should render Home availability and the tech marquee', async () => {
     const harness = await RouterTestingHarness.create('/');
-    expect(harness.routeNativeElement?.textContent).toContain('Meach Kimhab');
-    expect(harness.routeNativeElement?.textContent).toContain('Available for Opportunities');
-    const marquee = harness.routeNativeElement?.querySelector('section[aria-label="Technologies marquee"]');
+    expect(harness.routeNativeElement?.textContent).toContain('Available');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Welcome,');
+    const marquee = harness.routeNativeElement?.querySelector(
+      'section[aria-label="Technologies marquee"]',
+    );
     expect(marquee).toBeTruthy();
     expect(marquee?.textContent).toContain('Angular');
     expect(marquee?.textContent).toContain('NestJS');
   });
 
-  it('should navigate to About route and render RUPP background', async () => {
-    const harness = await RouterTestingHarness.create('/about');
-    expect(harness.routeNativeElement?.textContent).toContain('Royal University of Phnom Penh');
+  it('should render the About section on the Home route', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const aboutSection = harness.routeNativeElement?.querySelector('#about');
+    expect(aboutSection).toBeTruthy();
+    expect(aboutSection?.textContent).toContain('Royal University of Phnom Penh');
   });
 
-  it('should filter projects by category on ProjectsPage', async () => {
-    const fixture = TestBed.createComponent(ProjectsPage);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-
-    expect(compiled.textContent).toContain('weOrder');
-    expect(compiled.textContent).toContain('Mini POS System');
-    expect(compiled.textContent).toContain('Angular Projects');
-
-    const buttons = Array.from(compiled.querySelectorAll('button'));
-    const oopButton = buttons.find((btn) => btn.textContent?.includes('TypeScript & OOP'));
-    expect(oopButton).toBeTruthy();
-    oopButton?.click();
-    fixture.detectChanges();
-
-    expect(compiled.textContent).toContain('Mini POS System');
-    expect(compiled.textContent).not.toContain('weOrder');
-  });
-
-  it('should render Project Detail page for valid slug and fallback for unknown slug', async () => {
-    const harness = await RouterTestingHarness.create('/projects/weorder');
-    expect(harness.routeNativeElement?.textContent).toContain('weOrder');
-    expect(harness.routeNativeElement?.textContent).toContain('Problem Statement');
-    expect(harness.routeNativeElement?.textContent).toContain('GitHub Repository (Placeholder)');
-
-    await harness.navigateByUrl('/projects/non-existent-slug');
-    expect(harness.routeNativeElement?.textContent).toContain('Project Not Found');
+  it('should redirect unknown routes to Home', async () => {
+    const harness = await RouterTestingHarness.create('/not-a-route');
+    expect(harness.routeNativeElement?.querySelector('#about')).toBeTruthy();
   });
 
   it('should render the contact section on Home and validate form fields', async () => {

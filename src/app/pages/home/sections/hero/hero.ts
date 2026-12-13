@@ -55,7 +55,8 @@ export class Hero implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit(): void {
     if (
       typeof window === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      (typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
     ) {
       this.displayedText.set(this.phrase);
       return;
@@ -76,8 +77,10 @@ export class Hero implements OnInit, AfterViewInit, OnDestroy {
     canvas.addEventListener('mousemove', this.handleMouseMove);
     canvas.addEventListener('mouseleave', this.handleMouseLeave);
 
-    this.resizeObserver = new ResizeObserver(() => this.resizeCanvas());
-    this.resizeObserver.observe(canvas);
+    if (typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(() => this.resizeCanvas());
+      this.resizeObserver.observe(canvas);
+    }
 
     this.animationFrameId = requestAnimationFrame(() => this.animate());
   }

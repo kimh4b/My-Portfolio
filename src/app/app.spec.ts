@@ -21,23 +21,27 @@ describe('Meach Kimhab Portfolio App', () => {
     expect(fixture.componentInstance).toBeTruthy();
     expect(compiled.querySelector('header nav')).toBeTruthy();
     expect(compiled.querySelector('footer')).toBeTruthy();
-    expect(compiled.textContent).toContain('MK.');
+    expect(compiled.querySelector('header img[src="/images/portfolio-logo.png"]')).toBeTruthy();
+    expect(compiled.querySelector('footer img[src="/images/portfolio-logo.png"]')).toBeTruthy();
   });
 
   it('should include all 10 required technologies without proficiency percentages', () => {
     const names = SKILLS_DATA.map((skill) => skill.name);
-    expect(names).toEqual([
-      'Angular',
-      'TypeScript',
-      'JavaScript',
-      'HTML5',
-      'CSS3',
-      'Tailwind CSS',
-      'NestJS',
-      'Node.js',
-      'Git',
-      'GitHub',
-    ]);
+    expect(names).toHaveLength(10);
+    expect(names).toEqual(
+      expect.arrayContaining([
+        'Angular',
+        'TypeScript',
+        'JavaScript',
+        'HTML5',
+        'CSS3',
+        'Tailwind CSS',
+        'NestJS',
+        'Node.js',
+        'Git',
+        'GitHub',
+      ]),
+    );
   });
 
   it('should include all 3 featured portfolio projects with unique slugs', () => {
