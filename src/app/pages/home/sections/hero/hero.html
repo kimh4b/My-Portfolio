@@ -27,11 +27,14 @@
           data-hero-stagger
           class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]"
         >
-          Hello, I'm
+          Welcome,
           <span
-            class="block bg-gradient-to-r from-white via-[#E4E4E7] to-[#A1A1AA] bg-clip-text text-transparent"
+            class="block min-h-[1.1em] bg-gradient-to-r from-white via-[#E4E4E7] to-[#A1A1AA] bg-clip-text text-transparent"
           >
-            {{ profile.fullName }}.
+            {{ displayedText() }}<span
+              aria-hidden="true"
+              class="typewriter-cursor inline-block bg-white text-white"
+            ></span>
           </span>
         </h1>
 
@@ -47,16 +50,16 @@
           data-hero-stagger
           class="mt-6 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg"
         >
-          I build modern, responsive, and user-friendly web applications with clean code and
-          thoughtful design.
+          I enjoy building modern websites with clean, user-friendly interfaces. I turn ideas into web apps that solve real-world problems.
         </p>
 
         <div data-hero-stagger class="mt-9 flex flex-wrap items-center gap-4">
           <a
-            routerLink="/projects"
+            routerLink="/"
+            fragment="about"
             class="group inline-flex items-center gap-2.5 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-black shadow-[0_10px_30px_-10px_rgba(255,255,255,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E4E4E7] hover:shadow-[0_14px_34px_-8px_rgba(255,255,255,0.35)]"
           >
-            <span>Explore My Work</span>
+            <span>Get to know me</span>
             <svg
               lucideArrowRight
               [size]="17"

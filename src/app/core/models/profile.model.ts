@@ -17,10 +17,8 @@ export interface ProfileInfo {
   university: string;
   degree: string;
   location: string;
-  portraitUrl: string;
   emailPlaceholder: string;
   githubPlaceholderUrl: string;
-  githubHandlePlaceholder: string;
   linkedinPlaceholderUrl: string;
   linkedinHandlePlaceholder: string;
 }

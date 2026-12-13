@@ -4,6 +4,8 @@ import {
   Component,
   ElementRef,
   OnDestroy,
+  OnInit,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -18,8 +20,13 @@ import { PROFILE_INFO } from '../../../../data/profile';
   styleUrl: './hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Hero implements AfterViewInit, OnDestroy {
+export class Hero implements OnInit, AfterViewInit, OnDestroy {
   protected readonly profile = PROFILE_INFO;
+  protected readonly displayedText = signal('');
+  protected readonly isTyping = signal(false);
+
+  private readonly phrase = `I'm ${PROFILE_INFO.fullName}.`;
+  private typewriterTimer?: ReturnType<typeof setTimeout>;
 
   @ViewChild('portraitCanvas', { static: true })
   private canvasRef!: ElementRef<HTMLCanvasElement>;
@@ -45,6 +52,18 @@ export class Hero implements AfterViewInit, OnDestroy {
   private readonly springEase = 0.08;
   private readonly springFriction = 0.88;
 
+  ngOnInit(): void {
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      this.displayedText.set(this.phrase);
+      return;
+    }
+
+    this.typeNextCharacter();
+  }
+
   ngAfterViewInit(): void {
     const canvas = this.canvasRef.nativeElement;
     const image = new Image();
@@ -69,6 +88,46 @@ export class Hero implements AfterViewInit, OnDestroy {
     canvas?.removeEventListener('mouseleave', this.handleMouseLeave);
     this.resizeObserver?.disconnect();
     cancelAnimationFrame(this.animationFrameId);
+    if (this.typewriterTimer !== undefined) {
+      clearTimeout(this.typewriterTimer);
+      this.typewriterTimer = undefined;
+    }
+  }
+
+  private typeNextCharacter(): void {
+    const characters = Array.from(this.phrase);
+    this.isTyping.set(true);
+    this.typewriterTimer = setTimeout(() => {
+      if (!this.isTyping()) return;
+
+      const displayedCharacters = Array.from(this.displayedText());
+      displayedCharacters.push(characters[displayedCharacters.length]);
+      this.displayedText.set(displayedCharacters.join(''));
+
+      if (displayedCharacters.length >= characters.length) {
+        this.isTyping.set(false);
+        this.typewriterTimer = setTimeout(() => this.backspaceCharacter(), 3000);
+        return;
+      }
+
+      this.typeNextCharacter();
+    }, 80);
+  }
+
+  private backspaceCharacter(): void {
+    this.isTyping.set(false);
+    const displayedCharacters = Array.from(this.displayedText());
+    displayedCharacters.pop();
+    this.displayedText.set(displayedCharacters.join(''));
+
+    if (displayedCharacters.length === 0) {
+      this.typewriterTimer = setTimeout(() => {
+        this.typeNextCharacter();
+      }, 300);
+      return;
+    }
+
+    this.typewriterTimer = setTimeout(() => this.backspaceCharacter(), 45);
   }
 
   private handleMouseMove = (event: MouseEvent): void => {
