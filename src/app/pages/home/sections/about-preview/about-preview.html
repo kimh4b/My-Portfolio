@@ -37,57 +37,53 @@
         </div>
       </div>
 
-      <!-- Right factual highlights -->
-      <div data-reveal-group class="grid gap-4 lg:col-span-5">
-        <div data-reveal-item class="glass-surface rounded-2xl p-5">
-          <div class="flex items-start gap-4">
-            <div
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/15 text-accent-light"
-            >
-              <svg lucideGraduationCap [size]="20"></svg>
-            </div>
-            <div>
-              <h3 class="text-base font-semibold text-white">Academic Foundation</h3>
-              <p class="mt-1 text-sm leading-relaxed text-text-secondary">
-                Information Technology Engineering student at the Royal University of Phnom Penh
-                (RUPP).
-              </p>
-            </div>
+      <!-- Right interactive cursor-reveal portrait -->
+      <div data-reveal class="lg:col-span-5">
+        <div
+          #portraitStage
+          class="portrait-reveal relative mx-auto aspect-[3/4] w-full max-w-[21rem] sm:max-w-[23rem]"
+          tabindex="0"
+          role="button"
+          aria-label="Interactive portrait of Meach Kimhab — hover, drag, or tap to reveal Spider-Man underneath"
+          [attr.aria-pressed]="isTouchRevealed()"
+          (pointerenter)="onPointerEnter($event)"
+          (pointermove)="onPointerMove($event)"
+          (pointerleave)="onPointerLeave($event)"
+          (pointerdown)="onPointerDown($event)"
+          (pointerup)="onPointerUp($event)"
+          (pointercancel)="onPointerCancel($event)"
+          (keydown.enter)="toggleCenteredReveal()"
+          (keydown.space)="toggleCenteredReveal(); $event.preventDefault()"
+        >
+          <!-- Layer 1 (Bottom): Spider-Man transparent PNG masked to cursor spotlight -->
+          <div
+            aria-hidden="true"
+            class="portrait-spider-mask pointer-events-none absolute inset-0 z-10 select-none"
+          >
+            <img
+              src="/images/Spider-Man.png"
+              alt=""
+              aria-hidden="true"
+              width="1086"
+              height="1448"
+              draggable="false"
+              loading="eager"
+              decoding="async"
+              class="portrait-spider pointer-events-none absolute inset-0 h-full w-full select-none object-contain object-bottom"
+            />
           </div>
-        </div>
 
-        <div data-reveal-item class="glass-surface rounded-2xl p-5">
-          <div class="flex items-start gap-4">
-            <div
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/15 text-accent-light"
-            >
-              <svg lucideCode [size]="20"></svg>
-            </div>
-            <div>
-              <h3 class="text-base font-semibold text-white">Clean Frontend Architecture</h3>
-              <p class="mt-1 text-sm leading-relaxed text-text-secondary">
-                Focused on Angular, TypeScript, reusable components, and responsive Tailwind CSS
-                interfaces.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div data-reveal-item class="glass-surface rounded-2xl p-5">
-          <div class="flex items-start gap-4">
-            <div
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/15 text-accent-light"
-            >
-              <svg lucideLayers [size]="20"></svg>
-            </div>
-            <div>
-              <h3 class="text-base font-semibold text-white">Practical Problem Solving</h3>
-              <p class="mt-1 text-sm leading-relaxed text-text-secondary">
-                Turning ideas into working software, from OOP business logic to full-stack web
-                workflows.
-              </p>
-            </div>
-          </div>
+          <!-- Layer 2 (Top): Real portrait with circular cursor cutout -->
+          <img
+            src="/images/kimhab.png"
+            alt="Portrait of Meach Kimhab"
+            width="1728"
+            height="2304"
+            draggable="false"
+            loading="eager"
+            decoding="async"
+            class="portrait-real pointer-events-none absolute inset-0 z-20 h-full w-full select-none object-contain object-bottom"
+          />
         </div>
       </div>
     </div>

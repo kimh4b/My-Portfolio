@@ -1,1 +1,88 @@
-/* Component-specific styles for AboutPreviewSectionComponent */
+/* Interactive cursor-reveal portrait for AboutPreview */
+
+.portrait-reveal {
+  /* Cursor coordinates & spotlight radius (updated outside Angular zone via rAF) */
+  --mx: 50%;
+  --my: 21%;
+  --r: 0px;
+
+  /* Feather tuning */
+  --spot-feather: 62%;
+  --spider-feather: 70%;
+
+  /* Fine pixel/scale alignment for the Spider-Man layer */
+  --spider-scale: 1;
+  --spider-x: 0px;
+  --spider-y: 0px;
+
+  touch-action: pan-y;
+  cursor: crosshair;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  /* Subtle bottom fade so the portrait blends cleanly into the dark section */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+}
+
+.portrait-reveal:focus-visible {
+  outline: 2px solid rgba(228, 228, 231, 0.55);
+  outline-offset: 6px;
+  border-radius: 1rem;
+}
+
+/* Bottom Spider-Man mask wrapper: hidden at idle + inverse circular mask prevents silhouette bleed */
+.portrait-spider-mask {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+  -webkit-mask-image: radial-gradient(
+    circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%),
+    black 0%,
+    black var(--spider-feather, 70%),
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%),
+    black 0%,
+    black var(--spider-feather, 70%),
+    transparent 100%
+  );
+  will-change: opacity;
+}
+
+.portrait-reveal.is-active .portrait-spider-mask {
+  opacity: 1;
+}
+
+/* Transform sits on the inner Spider-Man img so nudging --spider-x/y/scale never shifts the mask circle */
+.portrait-spider {
+  transform: translate3d(var(--spider-x, 0px), var(--spider-y, 0px), 0)
+    scale(var(--spider-scale, 1));
+  transform-origin: 50% 21%;
+}
+
+/* Top real portrait: unmasked at idle, feathered circular cutout when active */
+.portrait-real {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.portrait-reveal.is-active .portrait-real {
+  -webkit-mask-image: radial-gradient(
+    circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%),
+    transparent 0%,
+    transparent var(--spot-feather, 62%),
+    black 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%),
+    transparent 0%,
+    transparent var(--spot-feather, 62%),
+    black 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-spider-mask {
+    transition: opacity 120ms linear;
+  }
+}
