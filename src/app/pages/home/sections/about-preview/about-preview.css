@@ -1,4 +1,55 @@
-/* Interactive cursor-reveal portrait for AboutPreview */
+/* Interactive cursor-reveal portrait & ambient glow for AboutPreview */
+
+.portrait-frame {
+  /* Scroll intro progress: 1 when entering viewport bottom -> 0 when settled */
+  --scroll-reveal: 0;
+
+  /* Ambient red & blue glow tuning */
+  --glow-red-color: rgba(229, 9, 20, 0.28);
+  --glow-blue-color: rgba(37, 99, 235, 0.28);
+  --glow-opacity-base: 0.85;
+  --glow-opacity-boost: 0.15;
+
+  isolation: isolate;
+}
+
+/* Soft split red & blue radial glow behind both portrait layers */
+.portrait-glow {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  opacity: calc(
+    var(--glow-opacity-base, 0.85) + var(--scroll-reveal, 0) * var(--glow-opacity-boost, 0.15)
+  );
+  transition: opacity 320ms ease-out;
+  will-change: opacity;
+}
+
+.portrait-frame.is-active .portrait-glow {
+  opacity: calc(var(--glow-opacity-base, 0.85) + var(--glow-opacity-boost, 0.15));
+}
+
+.portrait-glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(68px);
+}
+
+.portrait-glow-red {
+  top: 2%;
+  left: -4%;
+  width: 72%;
+  height: 58%;
+  background: radial-gradient(circle, var(--glow-red-color) 0%, transparent 72%);
+}
+
+.portrait-glow-blue {
+  right: -4%;
+  bottom: 8%;
+  width: 72%;
+  height: 58%;
+  background: radial-gradient(circle, var(--glow-blue-color) 0%, transparent 72%);
+}
 
 .portrait-reveal {
   /* Cursor coordinates & spotlight radius (updated outside Angular zone via rAF) */
@@ -60,8 +111,9 @@
   transform-origin: 50% 21%;
 }
 
-/* Top real portrait: unmasked at idle, feathered circular cutout when active */
+/* Top real portrait: dissolves in as scroll-reveal fades 1 -> 0; feathered circular cutout when active */
 .portrait-real {
+  opacity: calc(1 - var(--scroll-reveal, 0));
   -webkit-mask-image: none;
   mask-image: none;
 }
@@ -81,7 +133,47 @@
   );
 }
 
+/* Scroll-driven Spider-Man intro overlay: shown first on scroll-in, then dissolves to 0 */
+.portrait-spider-intro {
+  opacity: var(--scroll-reveal, 0);
+  will-change: opacity;
+}
+
+/* Hand-drawn "Hover me" / "Tap me" callout */
+.portrait-callout-label {
+  font-family: 'Caveat', cursive;
+}
+
+.portrait-callout-inner {
+  animation: callout-float 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes callout-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(-1.5deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .portrait-frame {
+    --scroll-reveal: 0 !important;
+  }
+
+  .portrait-glow {
+    opacity: var(--glow-opacity-base, 0.85) !important;
+    transition: none;
+  }
+
+  .portrait-callout-inner {
+    animation: none;
+    will-change: auto;
+  }
+
   .portrait-spider-mask {
     transition: opacity 120ms linear;
   }

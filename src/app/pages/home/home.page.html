@@ -1,9 +1,15 @@
 <div class="page-enter">
   <app-hero />
-  <app-tech-marquee />
-  <app-about-preview />
-  <app-tech-stack />
-  <app-projects />
-  <app-experience-preview />
-  <app-contact />
+
+  <!-- Shared starry night-sky container for all middle sections (Hero & Footer excluded) -->
+  <div class="relative isolate bg-black">
+    <app-starfield-canvas />
+
+    <app-tech-marquee />
+    <app-about-preview />
+    <app-tech-stack />
+    <app-projects />
+    <app-experience-preview />
+    <app-contact />
+  </div>
 </div>

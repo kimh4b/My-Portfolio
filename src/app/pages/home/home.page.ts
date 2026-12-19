@@ -15,12 +15,14 @@ import { FeaturedProjects } from './sections/projects/projects';
 import { Hero } from './sections/hero/hero';
 import { TechMarquee } from './sections/tech-marquee/tech-marquee';
 import { TechStack } from './sections/tech-stack/tech-stack';
+import { StarfieldCanvas } from '../../shared/components/starfield-canvas/starfield-canvas';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
   imports: [
     Hero,
+    StarfieldCanvas,
     TechMarquee,
     AboutPreview,
     TechStack,

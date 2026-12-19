@@ -1,0 +1,9 @@
+/* Pure black edge fades for seamless Hero & Footer transitions */
+
+.starfield-fade-top {
+  background: linear-gradient(to bottom, #000000 0%, transparent 100%);
+}
+
+.starfield-fade-bottom {
+  background: linear-gradient(to top, #000000 0%, transparent 100%);
+}

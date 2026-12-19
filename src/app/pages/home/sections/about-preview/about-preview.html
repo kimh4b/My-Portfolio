@@ -1,4 +1,4 @@
-<section id="about" class="scroll-mt-20 border-b border-white/10 bg-bg-secondary/35 py-20 sm:py-24">
+<section id="about" class="scroll-mt-20 border-b border-white/10 bg-transparent py-20 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
     <div class="grid items-start gap-12 lg:grid-cols-12">
       <!-- Left narrative -->
@@ -40,26 +40,97 @@
       <!-- Right interactive cursor-reveal portrait -->
       <div data-reveal class="lg:col-span-5">
         <div
-          #portraitStage
-          class="portrait-reveal relative mx-auto aspect-[3/4] w-full max-w-[21rem] sm:max-w-[23rem]"
-          tabindex="0"
-          role="button"
-          aria-label="Interactive portrait of Meach Kimhab — hover, drag, or tap to reveal Spider-Man underneath"
-          [attr.aria-pressed]="isTouchRevealed()"
-          (pointerenter)="onPointerEnter($event)"
-          (pointermove)="onPointerMove($event)"
-          (pointerleave)="onPointerLeave($event)"
-          (pointerdown)="onPointerDown($event)"
-          (pointerup)="onPointerUp($event)"
-          (pointercancel)="onPointerCancel($event)"
-          (keydown.enter)="toggleCenteredReveal()"
-          (keydown.space)="toggleCenteredReveal(); $event.preventDefault()"
+          #portraitFrame
+          class="portrait-frame relative mx-auto w-full max-w-[21rem] sm:max-w-[23rem]"
         >
-          <!-- Layer 1 (Bottom): Spider-Man transparent PNG masked to cursor spotlight -->
+          <!-- Ambient Spider-Man red & deep blue glow behind portrait -->
+          <div aria-hidden="true" class="portrait-glow pointer-events-none select-none">
+            <div class="portrait-glow-orb portrait-glow-red"></div>
+            <div class="portrait-glow-orb portrait-glow-blue"></div>
+          </div>
+
+          <!-- Hand-drawn hover/tap callout pointing to top-right of head -->
           <div
             aria-hidden="true"
-            class="portrait-spider-mask pointer-events-none absolute inset-0 z-10 select-none"
+            class="portrait-callout pointer-events-none absolute -top-5 right-1 z-20 select-none sm:-top-7 sm:-right-4"
           >
+            <div class="portrait-callout-inner flex flex-col items-end text-white/90">
+              <span
+                class="portrait-callout-label -rotate-6 text-[1.35rem] leading-none font-semibold tracking-wide sm:text-[1.65rem]"
+              >
+                <span class="hidden sm:inline">Hover me</span>
+                <span class="sm:hidden">Tap me</span>
+              </span>
+              <svg
+                viewBox="0 0 96 64"
+                fill="none"
+                class="-mt-1 mr-4 h-11 w-16 sm:mr-6 sm:h-14 sm:w-22"
+              >
+                <path
+                  d="M 78 6 C 72 28, 52 38, 40 34 C 31 31, 32 19, 41 20 C 50 21, 49 35, 34 44 C 24 50, 14 52, 6 52"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M 16 45 L 5 52 L 15 58"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div
+            #portraitStage
+            class="portrait-reveal relative z-10 aspect-[3/4] w-full"
+            tabindex="0"
+            role="button"
+            aria-label="Interactive portrait of Meach Kimhab — hover, drag, or tap to reveal Spider-Man underneath"
+            [attr.aria-pressed]="isTouchRevealed()"
+            (pointerenter)="onPointerEnter($event)"
+            (pointermove)="onPointerMove($event)"
+            (pointerleave)="onPointerLeave($event)"
+            (pointerdown)="onPointerDown($event)"
+            (pointerup)="onPointerUp($event)"
+            (pointercancel)="onPointerCancel($event)"
+            (keydown.enter)="toggleCenteredReveal()"
+            (keydown.space)="toggleCenteredReveal(); $event.preventDefault()"
+          >
+            <!-- Layer 1 (Bottom): Spider-Man transparent PNG masked to cursor spotlight -->
+            <div
+              aria-hidden="true"
+              class="portrait-spider-mask pointer-events-none absolute inset-0 z-10 select-none"
+            >
+              <img
+                src="/images/Spider-Man.png"
+                alt=""
+                aria-hidden="true"
+                width="1086"
+                height="1448"
+                draggable="false"
+                loading="eager"
+                decoding="async"
+                class="portrait-spider pointer-events-none absolute inset-0 h-full w-full select-none object-contain object-bottom"
+              />
+            </div>
+
+            <!-- Layer 2 (Middle): Real portrait with circular cursor cutout -->
+            <img
+              src="/images/kimhab.png"
+              alt="Portrait of Meach Kimhab"
+              width="1728"
+              height="2304"
+              draggable="false"
+              loading="eager"
+              decoding="async"
+              class="portrait-real pointer-events-none absolute inset-0 z-20 h-full w-full select-none object-contain object-bottom"
+            />
+
+            <!-- Layer 3 (Top): Scroll-driven Spider-Man intro overlay (fades 1 -> 0 as section settles) -->
             <img
               src="/images/Spider-Man.png"
               alt=""
@@ -69,21 +140,9 @@
               draggable="false"
               loading="eager"
               decoding="async"
-              class="portrait-spider pointer-events-none absolute inset-0 h-full w-full select-none object-contain object-bottom"
+              class="portrait-spider portrait-spider-intro pointer-events-none absolute inset-0 z-30 h-full w-full select-none object-contain object-bottom"
             />
           </div>
-
-          <!-- Layer 2 (Top): Real portrait with circular cursor cutout -->
-          <img
-            src="/images/kimhab.png"
-            alt="Portrait of Meach Kimhab"
-            width="1728"
-            height="2304"
-            draggable="false"
-            loading="eager"
-            decoding="async"
-            class="portrait-real pointer-events-none absolute inset-0 z-20 h-full w-full select-none object-contain object-bottom"
-          />
         </div>
       </div>
     </div>

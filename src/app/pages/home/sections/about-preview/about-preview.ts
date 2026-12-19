@@ -16,16 +16,23 @@ import { LucideArrowRight } from '@lucide/angular';
 import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
 
 /** Target spotlight radius in CSS pixels when hovered/revealed. */
-const SPOTLIGHT_RADIUS_PX = 130;
+export const SPOTLIGHT_RADIUS_PX = 130;
 
 /** 60fps-normalized lerp factors (0..1, higher = faster response). */
-const POSITION_LERP = 0.2;
-const RADIUS_OPEN_LERP = 0.16;
-const RADIUS_CLOSE_LERP = 0.14;
+export const POSITION_LERP = 0.2;
+export const RADIUS_OPEN_LERP = 0.16;
+export const RADIUS_CLOSE_LERP = 0.14;
 
 /** Normalized face center (0..1) shared by kimhab.png and Spider-Man.png. */
-const FACE_CENTER_X = 0.5;
-const FACE_CENTER_Y = 0.21;
+export const FACE_CENTER_X = 0.5;
+export const FACE_CENTER_Y = 0.21;
+
+/**
+ * - SCROLL_FADE_START = higher -> starts fading earlier (longer/slower fade)
+ * - SCROLL_FADE_END   = higher -> photo appears sooner (shorter/faster fade)
+ */
+export const SCROLL_FADE_START = 0.80;
+export const SCROLL_FADE_END = 0.50;
 
 interface TouchTrackingState {
   pointerId: number;
@@ -50,6 +57,9 @@ export class AboutPreview {
   private readonly destroyRef = inject(DestroyRef);
   private readonly platformId = inject(PLATFORM_ID);
 
+  @ViewChild('portraitFrame', { static: true })
+  private portraitFrameRef!: ElementRef<HTMLElement>;
+
   @ViewChild('portraitStage', { static: true })
   private portraitStageRef!: ElementRef<HTMLElement>;
 
@@ -65,6 +75,7 @@ export class AboutPreview {
   private targetR = 0;
 
   private rafId: number | null = null;
+  private scrollRafId: number | null = null;
   private lastFrameTime = 0;
   private touchState: TouchTrackingState | null = null;
 
@@ -81,13 +92,35 @@ export class AboutPreview {
         }
       };
 
+      const scheduleScrollUpdate = (): void => {
+        if (this.scrollRafId !== null) return;
+        this.scrollRafId = requestAnimationFrame(() => {
+          this.scrollRafId = null;
+          this.updateScrollReveal();
+        });
+      };
+
       this.ngZone.runOutsideAngular(() => {
         stage.addEventListener('touchmove', handleTouchMove, { passive: false });
+
+        if (!this.prefersReducedMotion()) {
+          window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+          window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+          this.updateScrollReveal();
+        } else {
+          this.portraitFrameRef.nativeElement.style.setProperty('--scroll-reveal', '0');
+        }
       });
 
       this.destroyRef.onDestroy(() => {
         stage.removeEventListener('touchmove', handleTouchMove);
+        window.removeEventListener('scroll', scheduleScrollUpdate);
+        window.removeEventListener('resize', scheduleScrollUpdate);
         this.stopLoop();
+        if (this.scrollRafId !== null) {
+          cancelAnimationFrame(this.scrollRafId);
+          this.scrollRafId = null;
+        }
       });
     });
   }
@@ -117,7 +150,7 @@ export class AboutPreview {
       this.writeCssVars(stage, x, y, this.currentR);
     }
 
-    stage.classList.add('is-active');
+    this.setActive(true);
     this.commitOrAnimate(stage);
   }
 
@@ -146,7 +179,7 @@ export class AboutPreview {
         this.targetX = this.clamp(x, 0, rect.width);
         this.targetY = this.clamp(y, 0, rect.height);
         this.targetR = this.computeRadius(rect.width);
-        stage.classList.add('is-active');
+        this.setActive(true);
         this.commitOrAnimate(stage);
       }
       return;
@@ -161,7 +194,7 @@ export class AboutPreview {
       this.currentY = y;
     }
 
-    stage.classList.add('is-active');
+    this.setActive(true);
     this.commitOrAnimate(stage);
   }
 
@@ -207,7 +240,7 @@ export class AboutPreview {
       this.targetX = x;
       this.targetY = y;
       this.targetR = this.computeRadius(rect.width);
-      stage.classList.add('is-active');
+      this.setActive(true);
       this.commitOrAnimate(stage);
     }
   }
@@ -266,12 +299,39 @@ export class AboutPreview {
       this.targetX = centerX;
       this.targetY = centerY;
       this.targetR = this.computeRadius(rect.width);
-      stage.classList.add('is-active');
+      this.setActive(true);
     } else {
       this.targetR = 0;
     }
 
     this.commitOrAnimate(stage);
+  }
+
+  private updateScrollReveal(): void {
+    const frame = this.portraitFrameRef.nativeElement;
+    if (this.prefersReducedMotion()) {
+      frame.style.setProperty('--scroll-reveal', '0');
+      return;
+    }
+
+    const vh = window.innerHeight || 1;
+    const rect = this.portraitStageRef.nativeElement.getBoundingClientRect();
+    if (rect.height <= 0) {
+      frame.style.setProperty('--scroll-reveal', '0');
+      return;
+    }
+
+    const span = Math.max(SCROLL_FADE_START - SCROLL_FADE_END, 0.01);
+    const raw = (rect.top / vh - SCROLL_FADE_END) / span;
+    const clamped = this.clamp(raw, 0, 1);
+    // Smoothstep easing for an organic dissolve
+    const eased = clamped * clamped * (3 - 2 * clamped);
+    frame.style.setProperty('--scroll-reveal', eased.toFixed(4));
+  }
+
+  private setActive(active: boolean): void {
+    this.portraitStageRef.nativeElement.classList.toggle('is-active', active);
+    this.portraitFrameRef.nativeElement.classList.toggle('is-active', active);
   }
 
   private commitOrAnimate(stage: HTMLElement): void {
@@ -282,7 +342,7 @@ export class AboutPreview {
       this.currentR = this.targetR;
       this.writeCssVars(stage, this.currentX, this.currentY, this.currentR);
       if (this.currentR <= 0) {
-        stage.classList.remove('is-active');
+        this.setActive(false);
       }
       return;
     }
@@ -327,7 +387,7 @@ export class AboutPreview {
     if (this.targetR === 0 && this.currentR < 0.5) {
       this.currentR = 0;
       this.writeCssVars(stage, this.currentX, this.currentY, 0);
-      stage.classList.remove('is-active');
+      this.setActive(false);
       this.rafId = null;
       return;
     }
